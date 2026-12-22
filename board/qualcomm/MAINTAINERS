@@ -1,6 +1,11 @@
 # This MAINTAINERS file is for folks with an interest in a particular platform
 # or board under ARM SNAPDRAGON
 
+QUALCOMM ELIZA
+M:	RahulVankadari <rvankada@qti.qualcomm.com>
+S:	Maintained
+N:	eliza
+
 QUALCOMM DRAGONWING QCS615
 M:	Aswin Murugan <aswin.murugan@oss.qualcomm.com>
 S:	Maintained

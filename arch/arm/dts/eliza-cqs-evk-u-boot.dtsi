@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/*
+ * Keep the console (QUPv3 wrap2 SE5, uart13) and the eMMC (SDCC1)
+ * paths, with their clock, reset, power-domain and pinctrl providers,
+ * in the SPL device tree.
+ */
+&xo_board {
+	bootph-all;
+};
+
+&sleep_clk {
+	bootph-all;
+};
+
+&bi_tcxo_div2 {
+	bootph-all;
+};
+
+&gcc {
+	bootph-all;
+};
+
+&apps_rsc {
+	bootph-all;
+};
+
+&rpmhcc {
+	bootph-all;
+};
+
+&rpmhpd {
+	bootph-all;
+};
+
+&tlmm {
+	bootph-all;
+};
+
+&qup_uart13_default {
+	bootph-all;
+};
+
+&sdc1_default {
+	bootph-all;
+	clk-pins { bootph-all; };
+	cmd-pins { bootph-all; };
+	data-pins { bootph-all; };
+	rclk-pins { bootph-all; };
+};
+
+&qupv3_2 {
+	bootph-all;
+};
+
+&uart13 {
+	bootph-all;
+};
+
+&sdhc_1 {
+	bootph-all;
+	/*
+	 * The SDCC1 core clock is capped at 100 MHz in U-Boot until GPLL8
+	 * is supported, so HS200/HS400 are not used here. The kernel DT is
+	 * not changed by this.
+	 */
+	/delete-property/ mmc-hs400-1_8v;
+	/delete-property/ mmc-hs200-1_8v;
+};
+
+/*
+ * Carve-outs for OP-TEE (TA RAM) and TF-A BL31 that the kernel DT does
+ * not reserve: tz_merged_mem ends at 0xd8600000. ft_board_setup()
+ * copies these nodes into the kernel DT.
+ */
+&{/reserved-memory} {
+	tz-dare@d8600000 {
+		reg = <0x0 0xd8600000 0x0 0x3200000>;
+		no-map;
+	};
+
+	tz-apps@e3940000 {
+		reg = <0x0 0xe3940000 0x0 0xfec0000>;
+		no-map;
+	};
+};
