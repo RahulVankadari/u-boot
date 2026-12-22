@@ -506,6 +506,12 @@ static int qcom_reset_set(struct reset_ctl *rst, bool assert)
 	const struct qcom_reset_map *map;
 	u32 value;
 
+	if (rst->id >= data->num_resets) {
+		log_err("gcc: reset id %lu out of range (%lu resets)\n",
+			rst->id, data->num_resets);
+		return -EINVAL;
+	}
+
 	map = &data->resets[rst->id];
 
 	value = readl(base + map->reg);
