@@ -66,7 +66,13 @@
 	 * The SDCC1 core clock is capped at 100 MHz in U-Boot until GPLL8
 	 * is supported, so HS200/HS400 are not used here. The kernel DT is
 	 * not changed by this.
+	 *
+	 * Deleting the DT properties is not enough: sdhci_setup_cfg() also
+	 * turns HS200 on when CAPABILITIES_1 reports SDR104. Mask SDR50,
+	 * SDR104 and DDR50 there (first cell = CAPABILITIES_1) so the eMMC
+	 * runs at HS52, as in the SPL.
 	 */
+	sdhci-caps-mask = <0x00000007 0x00000000>;
 	/delete-property/ mmc-hs400-1_8v;
 	/delete-property/ mmc-hs200-1_8v;
 };
