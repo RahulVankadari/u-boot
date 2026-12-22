@@ -75,6 +75,15 @@
 	sdhci-caps-mask = <0x00000007 0x00000000>;
 	/delete-property/ mmc-hs400-1_8v;
 	/delete-property/ mmc-hs200-1_8v;
+	/*
+	 * XBL leaves the eMMC powered. U-Boot's RPMh regulator driver
+	 * re-enables a supply without a voltage vote, and l1d's parent
+	 * supply has no node, so do not let U-Boot power-cycle the card;
+	 * the SPL does not either. Revert when the RPMh supplies are
+	 * complete. The kernel DT is not changed by this.
+	 */
+	/delete-property/ vmmc-supply;
+	/delete-property/ vqmmc-supply;
 };
 
 /*
