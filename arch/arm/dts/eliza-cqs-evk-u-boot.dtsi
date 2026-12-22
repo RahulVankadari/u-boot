@@ -72,6 +72,15 @@
 };
 
 /*
+ * The SD card slot is not used to boot, and the Eliza clock and pinctrl
+ * drivers have no SDCC2 clocks, BCR or pins yet. Keep it off in U-Boot
+ * until they do; the kernel DT is not changed by this.
+ */
+&sdhc_2 {
+	status = "disabled";
+};
+
+/*
  * Carve-outs for OP-TEE (TA RAM) and TF-A BL31 that the kernel DT does
  * not reserve: tz_merged_mem ends at 0xd8600000. ft_board_setup()
  * copies these nodes into the kernel DT.
