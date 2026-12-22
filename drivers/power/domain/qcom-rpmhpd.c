@@ -134,7 +134,7 @@ static int rpmhpd_power_on(struct power_domain *pd)
 		return -EINVAL;
 
 	rpmhpds = desc->rpmhpds;
-	curr_rpmhpd = rpmhpds[pd->id];
+	curr_rpmhpd = pd->id < desc->num_pds ? rpmhpds[pd->id] : NULL;
 
 	/* Do nothing for undefined power domains */
 	if (!curr_rpmhpd) {
@@ -166,7 +166,7 @@ static int rpmhpd_power_off(struct power_domain *pd)
 		return -EINVAL;
 
 	rpmhpds = desc->rpmhpds;
-	curr_rpmhpd = rpmhpds[pd->id];
+	curr_rpmhpd = pd->id < desc->num_pds ? rpmhpds[pd->id] : NULL;
 
 	/* Do nothing for undefined power domains */
 	if (!curr_rpmhpd) {
