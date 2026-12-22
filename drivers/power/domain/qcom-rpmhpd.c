@@ -80,6 +80,7 @@ static const struct rpmhpd_desc stub_desc = {
 
 static const struct udevice_id rpmhpd_match_table[] = {
 	{ .compatible = "qcom,sa8775p-rpmhpd", .data = (ulong)&sa8775p_desc },
+	{ .compatible = "qcom,eliza-rpmhpd", .data = (ulong)&stub_desc },
 	{ .compatible = "qcom,qcs615-rpmhpd", .data = (ulong)&stub_desc },
 	{ .compatible = "qcom,qcs8300-rpmhpd", .data = (ulong)&stub_desc },
 	{ .compatible = "qcom,qdu1000-rpmhpd", .data = (ulong)&stub_desc },
