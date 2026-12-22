@@ -306,13 +306,24 @@ static int sdhci_send_command(struct mmc *mmc, struct mmc_cmd *cmd,
 		if (stat & SDHCI_INT_ERROR)
 			break;
 
+		/*
+		 * With BROKEN_R1B the controller may not raise DATA_END for
+		 * the busy phase, so stop on DAT0 idle instead - but only
+		 * after Command Complete. Returning before it would skip the
+		 * response read, the INT_STATUS clear and, on a command
+		 * timeout, the CMD/DATA reset below, leaving the CMD inhibit
+		 * set for every later command.
+		 */
 		if (host->quirks & SDHCI_QUIRK_BROKEN_R1B &&
-		    cmd->resp_type & MMC_RSP_BUSY && !data) {
+		    cmd->resp_type & MMC_RSP_BUSY && !data &&
+		    (stat & SDHCI_INT_RESPONSE)) {
 			unsigned int state =
 				sdhci_readl(host, SDHCI_PRESENT_STATE);
 
-			if (!(state & SDHCI_DAT_ACTIVE))
-				return 0;
+			if (!(state & SDHCI_DAT_ACTIVE)) {
+				mask = SDHCI_INT_RESPONSE;
+				break;
+			}
 		}
 
 		/*
@@ -321,8 +332,8 @@ static int sdhci_send_command(struct mmc *mmc, struct mmc_cmd *cmd,
 		 * example when an emulated controller performs a long DMA
 		 * transfer while holding the guest's MMIO path), and a command
 		 * that has completed must not be reported as timed out. The
-		 * BROKEN_R1B quirk above keeps precedence and returns as soon
-		 * as the DAT line is idle, as it did before.
+		 * BROKEN_R1B quirk above keeps precedence and stops as soon
+		 * as the command is complete and the DAT line is idle.
 		 */
 		if ((stat & mask) == mask)
 			break;
