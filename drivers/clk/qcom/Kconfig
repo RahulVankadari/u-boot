@@ -44,6 +44,24 @@ config SPL_CLK_QCOM_APQ8096
 	  SPL variant of CLK_QCOM_APQ8096.
 	  See the help of CLK_QCOM_APQ8096 for details.
 
+config CLK_QCOM_ELIZA
+	bool "Qualcomm Eliza GCC"
+	select CLK_QCOM
+	select CLK_QCOM_RPMH
+	help
+	  Say Y here to enable support for the Global Clock Controller
+	  on the Qualcomm Eliza SoC. This driver supports the clocks
+	  and resets exposed by the GCC hardware block.
+
+config SPL_CLK_QCOM_ELIZA
+	bool "Qualcomm Eliza GCC in SPL"
+	depends on SPL_CLK
+	select SPL_CLK_QCOM
+	select SPL_CLK_QCOM_RPMH
+	help
+	  SPL variant of CLK_QCOM_ELIZA.
+	  See the help of CLK_QCOM_ELIZA for details.
+
 config CLK_QCOM_IPQ4019
 	bool "Qualcomm IPQ4019 GCC"
 	select CLK_QCOM
